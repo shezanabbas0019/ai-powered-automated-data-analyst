@@ -5,7 +5,10 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
 
-const API = "http://127.0.0.1:8000";
+const API = (
+  import.meta.env.VITE_API_URL ||
+  "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 
 export default function Phase3Panel({ datasetId, onCleaned }) {
   const [profile, setProfile] = useState(null);

@@ -8,7 +8,10 @@ import {
   Tooltip, Legend
 } from "recharts";
 
-const API = "http://127.0.0.1:8000";
+const API = (
+  import.meta.env.VITE_API_URL ||
+  "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 const COLORS = [
   "#14b8a6", "#60a5fa", "#f59e0b",
   "#a78bfa", "#f472b6", "#34d399"
