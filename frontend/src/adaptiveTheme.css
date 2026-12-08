@@ -1,0 +1,1238 @@
+
+/* ========================================
+   DATA ANALYST AI — ADAPTIVE THEME
+======================================== */
+
+/* LIGHT MODE */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --hover-bg: #e8eff8;
+
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #dbe2ea;
+
+  --primary: #0f766e;
+  --secondary: #4f46e5;
+  --accent: #0d9488;
+
+  --active-bg: #ccfbf1;
+  --active-text: #115e59;
+
+  --button-text: #ffffff;
+  --hero-start: #dbeafe;
+  --hero-end: #ccfbf1;
+
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+
+  --shadow: 0 5px 24px rgba(15, 23, 42, .06);
+  --glow: rgba(13, 148, 136, .16);
+}
+
+/* DARK MODE */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1220;
+  --sidebar-bg: #101b2d;
+  --surface: #172337;
+  --surface-alt: #111c2e;
+  --hover-bg: #22334a;
+
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #304158;
+
+  --primary: #2dd4bf;
+  --secondary: #818cf8;
+  --accent: #5eead4;
+
+  --active-bg: #163c40;
+  --active-text: #5eead4;
+
+  --button-text: #042f2e;
+  --hero-start: #172554;
+  --hero-end: #134e4a;
+
+  --danger-bg: #42202a;
+  --danger-text: #fda4af;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, .22);
+  --glow: rgba(45, 212, 191, .16);
+}
+
+/* EXISTING THEME COMPATIBILITY */
+
+:root[data-theme] {
+  --pd-bg: var(--bg);
+  --pd-sidebar: var(--sidebar-bg);
+  --pd-surface: var(--surface);
+  --pd-surface-2: var(--surface-alt);
+  --pd-surface-hover: var(--hover-bg);
+  --pd-text: var(--text);
+  --pd-muted: var(--muted);
+  --pd-border: var(--border);
+  --pd-cyan: var(--primary);
+  --pd-blue: var(--secondary);
+  --pd-violet: var(--secondary);
+
+  --pd-gradient: linear-gradient(
+    120deg,
+    var(--primary),
+    var(--secondary)
+  );
+
+  --ui-bg: var(--bg);
+  --ui-card: var(--surface);
+  --ui-card-hover: var(--hover-bg);
+  --ui-text: var(--text);
+  --ui-muted: var(--muted);
+  --ui-border: var(--border);
+  --ui-accent: var(--accent);
+  --ui-purple: var(--secondary);
+
+  --modern-bg: var(--bg);
+  --modern-sidebar: var(--sidebar-bg);
+  --modern-card: var(--surface);
+  --modern-hover: var(--hover-bg);
+  --modern-text: var(--text);
+  --modern-muted: var(--muted);
+  --modern-border: var(--border);
+  --modern-primary: var(--primary);
+  --modern-secondary: var(--secondary);
+  --modern-gradient: var(--pd-gradient);
+}
+
+/* GLOBAL */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root[data-theme] body,
+:root[data-theme] .app,
+:root[data-theme] .main-content {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+:root[data-theme] h1,
+:root[data-theme] h2,
+:root[data-theme] h3,
+:root[data-theme] h4,
+:root[data-theme] label {
+  color: var(--text);
+}
+
+:root[data-theme] p,
+:root[data-theme] .muted {
+  color: var(--muted);
+}
+
+/* SMOOTH THEME TRANSITIONS */
+
+body,
+.app,
+.sidebar,
+.main-content,
+.panel,
+.p4-stat,
+.chart-container,
+.mc-chart,
+button,
+input,
+select,
+textarea,
+th,
+td,
+a {
+  transition:
+    background-color .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .25s ease;
+}
+
+/* SIDEBAR */
+
+:root[data-theme] .sidebar {
+  background: var(--sidebar-bg) !important;
+  border-right: 1px solid var(--border);
+}
+
+:root[data-theme] .sidebar .brand h2 {
+  background: none;
+  color: var(--primary);
+}
+
+:root[data-theme] .sidebar nav a {
+  color: var(--muted);
+  border-radius: 10px;
+}
+
+:root[data-theme] .sidebar nav a:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+  border-color: var(--border);
+  transform: translateX(4px);
+}
+
+:root[data-theme] .sidebar nav a.active {
+  background: var(--active-bg);
+  color: var(--active-text);
+  border-color: var(--primary);
+}
+
+:root[data-theme] .sidebar nav a.active > span {
+  color: var(--active-text);
+}
+
+:root[data-theme] .sidebar nav a.active::before {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+/* TOP NAVIGATION */
+
+:root[data-theme] .premium-topbar {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  flex-wrap: wrap;
+}
+
+/* THEME SWITCHER */
+
+:root[data-theme] .theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+:root[data-theme] .theme-switcher button {
+  background: transparent !important;
+  color: var(--muted) !important;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-theme] .theme-switcher button:hover {
+  background: var(--hover-bg) !important;
+  color: var(--text) !important;
+}
+
+:root[data-theme] .theme-switcher button.selected {
+  background: var(--active-bg) !important;
+  color: var(--active-text) !important;
+  border-color: var(--primary);
+}
+
+/* WELCOME BANNER */
+
+:root[data-theme] .premium-welcome {
+  background: linear-gradient(
+    125deg,
+    var(--hero-start),
+    var(--hero-end),
+    var(--hero-start)
+  ) !important;
+
+  background-size: 250% 250% !important;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+
+  animation: adaptiveGradient 12s ease infinite;
+}
+
+@keyframes adaptiveGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+:root[data-theme] .welcome-content h2 {
+  color: var(--text);
+}
+
+:root[data-theme] .welcome-content h2 span {
+  background: var(--pd-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme] .welcome-content p {
+  color: var(--muted);
+}
+
+/* DASHBOARD PANELS */
+
+:root[data-theme] .main-content .panel {
+  background: var(--surface) !important;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme] .main-content .panel:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 30px var(--glow);
+}
+
+/* KPI CARDS */
+
+:root[data-theme] .p4-stat {
+  background: var(--surface-alt) !important;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+:root[data-theme] .p4-stat strong {
+  color: var(--text);
+}
+
+:root[data-theme] .p4-stat small {
+  color: var(--muted);
+}
+
+:root[data-theme] .p4-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px var(--glow);
+}
+
+/* BUTTONS */
+
+:root[data-theme] .main-content button {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+  border-radius: 10px;
+}
+
+:root[data-theme] .main-content .primary-btn,
+:root[data-theme] .main-content .welcome-primary {
+  background: var(--primary) !important;
+  color: var(--button-text) !important;
+  border: 1px solid transparent;
+  box-shadow: 0 5px 15px var(--glow);
+}
+
+:root[data-theme] .main-content .primary-btn:hover:not(:disabled),
+:root[data-theme] .main-content .welcome-primary:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 25px var(--glow);
+}
+
+:root[data-theme] .main-content button:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+:root[data-theme] .main-content .danger-btn {
+  background: var(--danger-bg) !important;
+  color: var(--danger-text) !important;
+  border-color: var(--danger-text);
+}
+
+/* INPUTS AND FORMS */
+
+:root[data-theme] .main-content input,
+:root[data-theme] .main-content select,
+:root[data-theme] .main-content textarea {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+:root[data-theme] .main-content input:focus,
+:root[data-theme] .main-content select:focus,
+:root[data-theme] .main-content textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+:root[data-theme] input::placeholder,
+:root[data-theme] textarea::placeholder {
+  color: var(--muted);
+}
+
+:root[data-theme] input[type="checkbox"],
+:root[data-theme] input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+:root[data-theme] input[type="file"]::file-selector-button {
+  background: var(--active-bg);
+  color: var(--active-text);
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+/* DATASET HISTORY AND TABLES */
+
+:root[data-theme] .table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+:root[data-theme] .main-content table {
+  color: var(--text);
+}
+
+:root[data-theme] .main-content th {
+  background: var(--surface-alt);
+  color: var(--primary);
+}
+
+:root[data-theme] .main-content td {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+:root[data-theme] .main-content tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+/* CHARTS */
+
+:root[data-theme] .chart-container,
+:root[data-theme] .mc-chart {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+:root[data-theme] .recharts-text,
+:root[data-theme] .recharts-cartesian-axis-tick-value {
+  fill: var(--muted);
+}
+
+:root[data-theme] .recharts-cartesian-grid line {
+  stroke: var(--border);
+}
+
+:root[data-theme] .recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+:root[data-theme] .recharts-tooltip-label {
+  color: var(--text);
+}
+
+/* AI ANSWERS */
+
+:root[data-theme] .answer-box {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ACCESSIBILITY */
+
+:root[data-theme] button:focus-visible,
+:root[data-theme] a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 800px) {
+  .theme-switcher {
+    margin-top: 10px;
+  }
+
+  .theme-switcher button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   LIGHT & DARK MODE TEXT VISIBILITY FIX
+========================================= */
+
+:root[data-theme="light"] {
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0f766e;
+}
+
+:root[data-theme="dark"] {
+  --text: #f1f5f9;
+  --muted: #a1b2c8;
+  --primary: #2dd4bf;
+}
+
+/* Main text and headings */
+
+:root[data-theme] .main-content,
+:root[data-theme] .panel,
+:root[data-theme] .sidebar,
+:root[data-theme] .premium-topbar {
+  color: var(--text) !important;
+}
+
+:root[data-theme] h1,
+:root[data-theme] h2,
+:root[data-theme] h3,
+:root[data-theme] h4,
+:root[data-theme] h5,
+:root[data-theme] h6,
+:root[data-theme] label,
+:root[data-theme] legend,
+:root[data-theme] .panel strong,
+:root[data-theme] .panel b {
+  color: var(--text) !important;
+}
+
+/* Paragraphs and descriptions */
+
+:root[data-theme] .panel p,
+:root[data-theme] .muted,
+:root[data-theme] small,
+:root[data-theme] .description,
+:root[data-theme] .subtitle,
+:root[data-theme] .sidebar-group-title,
+:root[data-theme] .brand p {
+  color: var(--muted) !important;
+}
+
+/* Dashboard statistics */
+
+:root[data-theme] .p4-stat,
+:root[data-theme] .p4-stat strong,
+:root[data-theme] .p4-stat span {
+  color: var(--text) !important;
+}
+
+:root[data-theme] .p4-stat small,
+:root[data-theme] .p4-stat p {
+  color: var(--muted) !important;
+}
+
+/* Welcome section */
+
+:root[data-theme] .welcome-content h2 {
+  color: var(--text) !important;
+}
+
+:root[data-theme] .welcome-content h2 span {
+  background: none !important;
+  color: var(--primary) !important;
+  -webkit-text-fill-color: var(--primary);
+}
+
+:root[data-theme] .welcome-content p {
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .welcome-tag {
+  color: var(--primary) !important;
+}
+
+/* Sidebar navigation */
+
+:root[data-theme] .sidebar nav a,
+:root[data-theme] .sidebar nav a span {
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .sidebar nav a:hover,
+:root[data-theme] .sidebar nav a:hover span {
+  color: var(--text) !important;
+}
+
+:root[data-theme] .sidebar nav a.active,
+:root[data-theme] .sidebar nav a.active span {
+  color: var(--active-text) !important;
+}
+
+/* Logo */
+
+:root[data-theme] .sidebar .brand h2 {
+  color: var(--primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--primary);
+}
+
+/* Tables */
+
+:root[data-theme] .main-content table,
+:root[data-theme] .main-content td {
+  color: var(--text) !important;
+}
+
+:root[data-theme] .main-content th {
+  color: var(--primary) !important;
+  background: var(--surface-alt) !important;
+}
+
+/* Input fields and dropdowns */
+
+:root[data-theme] .main-content input,
+:root[data-theme] .main-content select,
+:root[data-theme] .main-content textarea,
+:root[data-theme] .main-content option {
+  color: var(--text) !important;
+  background-color: var(--surface-alt) !important;
+}
+
+:root[data-theme] input::placeholder,
+:root[data-theme] textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 1;
+}
+
+/* Secondary buttons */
+
+:root[data-theme] .main-content button:not(
+  .primary-btn,
+  .danger-btn,
+  .welcome-primary
+) {
+  color: var(--text) !important;
+  background: var(--surface-alt) !important;
+  border-color: var(--border) !important;
+}
+
+/* Primary buttons */
+
+:root[data-theme] .main-content .primary-btn,
+:root[data-theme] .main-content .welcome-primary {
+  background: var(--primary) !important;
+  color: var(--button-text) !important;
+}
+
+/* Secondary welcome button */
+
+:root[data-theme] .welcome-secondary {
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Delete buttons */
+
+:root[data-theme] .main-content .danger-btn {
+  color: var(--danger-text) !important;
+  background: var(--danger-bg) !important;
+}
+
+/* Theme switcher */
+
+:root[data-theme] .theme-switcher button {
+  color: var(--muted) !important;
+  background: transparent !important;
+}
+
+:root[data-theme] .theme-switcher button.selected {
+  color: var(--active-text) !important;
+  background: var(--active-bg) !important;
+  border-color: var(--primary) !important;
+}
+
+/* AI-generated answers */
+
+:root[data-theme] .answer-box,
+:root[data-theme] .answer-box p,
+:root[data-theme] .answer-box li {
+  color: var(--text) !important;
+}
+
+:root[data-theme] .answer-box {
+  background: var(--surface-alt) !important;
+}
+
+/* Chart text and labels */
+
+:root[data-theme] .recharts-text,
+:root[data-theme] .recharts-cartesian-axis-tick-value,
+:root[data-theme] .recharts-label {
+  fill: var(--muted) !important;
+}
+
+:root[data-theme] .recharts-legend-item-text,
+:root[data-theme] .recharts-tooltip-label,
+:root[data-theme] .recharts-tooltip-item {
+  color: var(--text) !important;
+}
+
+/* Chart tooltip background */
+
+:root[data-theme] .recharts-default-tooltip {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Smooth text color transitions */
+
+h1, h2, h3, h4, p, label, small, span {
+  transition: color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1, h2, h3, h4, p, label, small, span {
+    transition: none !important;
+  }
+}
+/* =========================================
+   MULTI-COLUMN CHART BUILDER FIX
+========================================= */
+
+/* Y-axis selection container */
+
+:root[data-theme] .mc-series,
+:root[data-theme] fieldset {
+  background: var(--surface-alt) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px;
+  padding: 20px !important;
+}
+
+/* Checkbox labels */
+
+:root[data-theme] .mc-series label,
+:root[data-theme] .mc-series span,
+:root[data-theme] fieldset label,
+:root[data-theme] fieldset span {
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+/* Section title */
+
+:root[data-theme] fieldset legend {
+  color: var(--text) !important;
+  background: var(--surface);
+  padding: 0 10px;
+  font-weight: 600;
+}
+
+/* Checkbox styling */
+
+:root[data-theme] .mc-series input[type="checkbox"],
+:root[data-theme] fieldset input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  margin-right: 7px;
+}
+
+/* Smooth transitions */
+
+.mc-series,
+fieldset,
+.mc-series label {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-series,
+  fieldset,
+  .mc-series label {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   COMPLETE INTERNAL CARD THEME FIX
+========================================= */
+
+/* LIGHT MODE COLORS */
+
+:root[data-theme="light"] {
+  --inner-card: #f8fafc;
+  --inner-section: #f1f5f9;
+  --inner-border: #dbe2ea;
+  --inner-text: #0f172a;
+  --inner-muted: #475569;
+  --tag-bg: #ccfbf1;
+  --tag-text: #115e59;
+}
+
+/* DARK MODE COLORS */
+
+:root[data-theme="dark"] {
+  --inner-card: #1a283c;
+  --inner-section: #111c2e;
+  --inner-border: #334155;
+  --inner-text: #f1f5f9;
+  --inner-muted: #a1b2c8;
+  --tag-bg: #134e4a;
+  --tag-text: #5eead4;
+}
+
+/* AI INSIGHTS AND RECOMMENDATION CARDS */
+
+:root[data-theme] :is(
+  .insight-card,
+  .recommendation-card,
+  .chart-recommendation,
+  .chart-recommendation-card,
+  .p5-card,
+  .p5-insight,
+  .p5-insight-card,
+  .p5-rec-card,
+  .p5-recommendation,
+  .p6-card,
+  .p6-rec-card,
+  .p6-recommendation,
+  .p6-mini-card,
+  .ai-card,
+  .ai-insight-card,
+  .metric-card,
+  .stat-card,
+  .summary-card
+) {
+  background: var(--inner-card) !important;
+  color: var(--inner-text) !important;
+  border: 1px solid var(--inner-border) !important;
+  border-radius: 14px;
+
+  transition:
+    background-color .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+/* INTERNAL AI SECTIONS */
+
+:root[data-theme] :is(
+  .p5-section,
+  .p5-block,
+  .p6-section,
+  .p6-block,
+  .p6-box,
+  .p6-panel,
+  .ai-section,
+  .ai-box,
+  .sub-panel,
+  .subpanel,
+  .inner-panel,
+  .inner-card,
+  .anomaly-section,
+  .prediction-section
+) {
+  background: var(--inner-section) !important;
+  color: var(--inner-text) !important;
+  border-color: var(--inner-border) !important;
+}
+
+/* CARD HEADINGS */
+
+:root[data-theme] .main-content :is(
+  h1, h2, h3, h4, h5, h6,
+  strong, b, legend, label
+) {
+  color: var(--inner-text) !important;
+}
+
+/* DESCRIPTIONS AND SECONDARY TEXT */
+
+:root[data-theme] .main-content :is(
+  p,
+  small,
+  .muted,
+  .description,
+  .subtitle,
+  .card-description
+) {
+  color: var(--inner-muted) !important;
+}
+
+/* RECOMMENDATION BADGES */
+
+:root[data-theme] :is(
+  .badge,
+  .tag,
+  .chip,
+  .p5-badge,
+  .p5-tag,
+  .p6-badge,
+  .p6-tag,
+  .insight-type,
+  .recommendation-type
+) {
+  background: var(--tag-bg) !important;
+  color: var(--tag-text) !important;
+  border-color: transparent !important;
+}
+
+/* CHECKBOX CONTAINERS */
+
+:root[data-theme] :is(
+  .mc-series,
+  .checkbox-group,
+  .checkbox-grid,
+  .column-selector,
+  .p6-columns,
+  .p6-check,
+  .p6-checkbox,
+  fieldset
+) {
+  background: var(--inner-section) !important;
+  color: var(--inner-text) !important;
+  border-color: var(--inner-border) !important;
+}
+
+/* CHECKBOX LABELS */
+
+:root[data-theme] .main-content label:has(
+  input[type="checkbox"]
+) {
+  color: var(--inner-text) !important;
+  background-color: transparent !important;
+}
+
+:root[data-theme] input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+/* CARD HOVER EFFECT */
+
+:root[data-theme] :is(
+  .insight-card,
+  .recommendation-card,
+  .p5-card,
+  .p5-insight-card,
+  .p6-card,
+  .p6-rec-card,
+  .ai-card
+):hover {
+  border-color: var(--primary) !important;
+  box-shadow: 0 8px 25px var(--glow);
+  transform: translateY(-3px);
+}
+
+/* PRESERVE BUTTON TEXT CONTRAST */
+
+:root[data-theme] .main-content
+.primary-btn {
+  background: var(--primary) !important;
+  color: var(--button-text) !important;
+}
+
+:root[data-theme] .main-content
+.primary-btn :is(span, strong, b) {
+  color: var(--button-text) !important;
+}
+
+:root[data-theme] .main-content
+.danger-btn {
+  background: var(--danger-bg) !important;
+  color: var(--danger-text) !important;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   INTELLIGENT AI & ML LAB — THEME FIX
+======================================== */
+
+:root[data-theme="light"] {
+  --lab-bg: #ffffff;
+  --lab-card: #f8fafc;
+  --lab-border: #dbe2ea;
+  --lab-text: #0f172a;
+  --lab-muted: #475569;
+}
+
+:root[data-theme="dark"] {
+  --lab-bg: #111c2e;
+  --lab-card: #1a283c;
+  --lab-border: #334155;
+  --lab-text: #f1f5f9;
+  --lab-muted: #a1b2c8;
+}
+
+/* Main AI Lab */
+
+:root[data-theme] .ai-ml-lab {
+  background: var(--lab-bg) !important;
+  color: var(--lab-text) !important;
+}
+
+/* Internal sections and cards */
+
+:root[data-theme] .ai-ml-lab :is(
+  div,
+  section,
+  article,
+  fieldset
+) {
+  background: transparent !important;
+  color: var(--lab-text) !important;
+  border-color: var(--lab-border) !important;
+}
+
+/* Restore themed card backgrounds */
+
+:root[data-theme] .ai-ml-lab :is(
+  [class*="card"],
+  [class*="stat"],
+  [class*="box"],
+  [class*="block"],
+  [class*="section"],
+  [class*="tile"],
+  [class*="panel"],
+  article,
+  fieldset
+) {
+  background: var(--lab-card) !important;
+  border-color: var(--lab-border) !important;
+}
+
+/* Fix all headings and statistics */
+
+:root[data-theme] .ai-ml-lab :is(
+  h1, h2, h3, h4, h5, h6,
+  strong, b, label, legend, span
+) {
+  color: var(--lab-text) !important;
+}
+
+/* Fix descriptions */
+
+:root[data-theme] .ai-ml-lab :is(
+  p, small, .muted
+) {
+  color: var(--lab-muted) !important;
+}
+
+/* Fix input fields */
+
+:root[data-theme] .ai-ml-lab :is(
+  input, textarea, select, option
+) {
+  background: var(--lab-card) !important;
+  color: var(--lab-text) !important;
+  border-color: var(--lab-border) !important;
+}
+
+/* Fix checkboxes */
+
+:root[data-theme] .ai-ml-lab input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+/* Primary buttons */
+
+:root[data-theme] .ai-ml-lab .primary-btn {
+  background: var(--primary) !important;
+  color: var(--button-text) !important;
+}
+
+:root[data-theme] .ai-ml-lab .primary-btn * {
+  color: var(--button-text) !important;
+}
+
+/* Smooth transitions */
+
+.ai-ml-lab :is(div, section, article, button, input) {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-ml-lab * {
+    transition: none !important;
+  }
+}
+/* =====================================
+   PROFESSIONAL WORKSPACE HEADER
+===================================== */
+
+:root[data-theme] .workspace-header {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start !important;
+  gap: 24px;
+  padding: 24px !important;
+}
+
+.workspace-intro {
+  min-width: 0;
+}
+
+.workspace-intro h1 {
+  font-size: clamp(24px, 2.5vw, 38px) !important;
+  line-height: 1.2;
+}
+
+.workspace-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.workspace-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:root[data-theme] .user-profile {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: fit-content;
+  padding: 10px 14px !important;
+  background: var(--surface-alt) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+}
+
+.user-details {
+  white-space: nowrap;
+}
+
+:root[data-theme] .logout-btn {
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--border) !important;
+  padding: 8px 12px !important;
+  border-radius: 8px;
+}
+
+:root[data-theme] .logout-btn:hover {
+  background: #dc2626 !important;
+  color: white !important;
+  border-color: #dc2626 !important;
+}
+
+@media (max-width: 1100px) {
+
+  :root[data-theme] .workspace-header {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-controls {
+    align-items: flex-end;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .workspace-controls {
+    align-items: stretch;
+  }
+
+  .workspace-tools {
+    justify-content: flex-start;
+  }
+
+  .user-profile {
+    max-width: 100%;
+    flex-wrap: wrap !important;
+  }
+
+}

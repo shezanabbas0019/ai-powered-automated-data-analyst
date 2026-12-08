@@ -1,0 +1,637 @@
+
+/* ==========================================
+   DATA ANALYST AI — PROFESSIONAL DASHBOARD
+   ========================================== */
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #e8eef8;
+  background: #080f1e;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #080f1e;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+/* ==========================================
+   MAIN APPLICATION LAYOUT
+   ========================================== */
+
+.app {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 250px;
+  overflow-y: auto;
+  padding: 28px 18px;
+  background: #101b2e;
+  border-right: 1px solid #26354d;
+  z-index: 10;
+}
+
+.main-content {
+  width: 100%;
+  min-width: 0;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.brand {
+  padding: 8px 10px 25px;
+  border-bottom: 1px solid #29374c;
+  margin-bottom: 25px;
+}
+
+.brand h2 {
+  color: #35d6c4;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.brand p {
+  color: #91a4bc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b7c5d8;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a:focus-visible {
+  background: #1d3445;
+  color: #5eead4;
+}
+
+.sidebar-footer {
+  margin-top: 30px;
+  padding: 20px 10px;
+  border-top: 1px solid #29374c;
+  color: #8194ac;
+  font-size: 12px;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 10px 0;
+}
+
+.topbar h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin-bottom: 8px;
+}
+
+.topbar p {
+  color: #91a4bc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: #103c3b;
+  border: 1px solid #17665f;
+  border-radius: 30px;
+  padding: 10px 15px;
+  color: #6ce7d4;
+  font-size: 12px;
+}
+
+/* ==========================================
+   PANELS
+   ========================================== */
+
+.panel {
+  background: #152238;
+  border: 1px solid #2a3a53;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 24px;
+  min-width: 0;
+  width: 100%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-heading span {
+  color: #7eb5df;
+  font-size: 12px;
+}
+
+.muted {
+  color: #91a4bc;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   FORMS AND BUTTONS
+   ========================================== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+input,
+select,
+textarea {
+  background: #0e192b;
+  border: 1px solid #344761;
+  border-radius: 9px;
+  color: #e8eef8;
+  padding: 11px 13px;
+  max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #14b8a6;
+  outline-offset: 1px;
+}
+
+input[type="file"] {
+  width: min(100%, 420px);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+button {
+  border: 1px solid #40536d;
+  background: #2a3b54;
+  color: #fff;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #3b526f;
+}
+
+.primary-btn {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: white;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.danger-btn {
+  background: #9f243b;
+  border-color: #9f243b;
+}
+
+.danger-btn:hover:not(:disabled) {
+  background: #be314a;
+}
+
+/* ==========================================
+   KPI CARDS
+   ========================================== */
+
+.p4-kpis {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(150px, 1fr)
+  );
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.p4-stat {
+  background: #0e1a2d;
+  border: 1px solid #2d425a;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.p4-stat small {
+  display: block;
+  color: #9bb0c7;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.p4-stat strong {
+  display: block;
+  font-size: 25px;
+  color: #5eead4;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DATA TABLES
+   ========================================== */
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #2b3b53;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #2b3b53;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+th {
+  background: #0e1a2c;
+  color: #5eead4;
+  font-weight: 700;
+}
+
+td {
+  color: #dbe5f3;
+}
+
+tbody tr:hover {
+  background: #1a2b43;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td .controls {
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+td button {
+  padding: 9px 14px;
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.pagination span {
+  font-size: 13px;
+  color: #a9bbd1;
+}
+
+/* ==========================================
+   CHARTS
+   ========================================== */
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+  height: 350px;
+  margin-top: 20px;
+}
+
+.recharts-wrapper {
+  max-width: 100%;
+}
+
+/* ==========================================
+   ALERTS AND AI ANSWERS
+   ========================================== */
+
+.alert {
+  padding: 15px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.alert.error {
+  color: #fecaca;
+  background: #4c1d27;
+  border: 1px solid #a93b50;
+}
+
+.alert.success {
+  color: #99f6e4;
+  background: #103b37;
+  border: 1px solid #176e61;
+}
+
+.answer-box {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #2c5060;
+  border-radius: 12px;
+  background: #0d2030;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PHASE 4 ADVANCED ANALYTICS
+   ========================================== */
+
+.advanced-analytics,
+.phase5-insights {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.filter-row input,
+.filter-row select {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.correlation-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.correlation-table td,
+.correlation-table th {
+  text-align: center;
+  padding: 12px;
+}
+
+/* ==========================================
+   PHASE 5 AI INSIGHTS
+   ========================================== */
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(230px, 1fr)
+  );
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.insight-card {
+  background: #101b2d;
+  border: 1px solid #304157;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.insight-card h4 {
+  color: #f8fafc;
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.insight-card p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.insight-type {
+  display: inline-block;
+  background: #134e4a;
+  color: #5eead4;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.json-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* ==========================================
+   RESPONSIVE — TABLET
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    width: 210px;
+    padding: 20px 12px;
+  }
+
+  .main-content {
+    padding: 22px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE
+   ========================================== */
+
+@media (max-width: 760px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 16px;
+  }
+
+  .brand {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .brand h2 {
+    font-size: 21px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .sidebar nav a {
+    white-space: nowrap;
+    padding: 10px 12px;
+    background: #17283e;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .panel {
+    padding: 17px;
+    border-radius: 12px;
+  }
+
+  .p4-kpis,
+  .insight-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(140px, 1fr)
+    );
+  }
+
+  .controls {
+    align-items: stretch;
+  }
+
+  .controls > input,
+  .controls > select {
+    flex: 1 1 100%;
+  }
+
+  th,
+  td {
+    padding: 12px;
+  }
+}

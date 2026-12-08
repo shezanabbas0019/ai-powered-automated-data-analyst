@@ -1,0 +1,45 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and cache
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Uploaded datasets and storage
+backend/uploads/
+backend/storage/
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local backups and test data
+backend/*backup*.py
+backend/large_test.csv
+
+# Generated reports
+backend/reports/
+
+# Temporary file
+backend/new.txt
+
+frontend/src/*backup*

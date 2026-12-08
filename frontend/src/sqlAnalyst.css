@@ -1,0 +1,235 @@
+.sql-panel {
+  --sql-bg: var(--surface, #ffffff);
+  --sql-inner: var(--surface-alt, #f8fafc);
+  --sql-text: var(--text, #0f172a);
+  --sql-muted: var(--muted, #64748b);
+  --sql-border: var(--border, #dbe2ea);
+  --sql-accent: var(--primary, #0f766e);
+
+  background: var(--sql-bg) !important;
+  color: var(--sql-text) !important;
+  padding: 28px !important;
+  border-radius: 20px;
+  scroll-margin-top: 24px;
+  animation: sql-enter 0.4s ease;
+}
+
+.sql-header {
+  margin-bottom: 24px;
+}
+
+.sql-eyebrow {
+  color: var(--sql-accent) !important;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.sql-panel h2,
+.sql-panel h3,
+.sql-panel strong,
+.sql-panel label {
+  color: var(--sql-text) !important;
+}
+
+.sql-panel p,
+.sql-panel small {
+  color: var(--sql-muted) !important;
+}
+
+.sql-block {
+  padding: 22px;
+  margin-top: 20px;
+  border: 1px solid var(--sql-border);
+  border-radius: 16px;
+  background: var(--sql-inner) !important;
+}
+
+.sql-block h3 {
+  margin: 0 0 16px;
+}
+
+.sql-columns {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.sql-column {
+  padding: 14px;
+  background: var(--sql-bg) !important;
+  border: 1px solid var(--sql-border);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.sql-column small {
+  display: block;
+  margin-top: 6px;
+}
+
+.sql-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--sql-border);
+  background: var(--sql-bg) !important;
+  color: var(--sql-text) !important;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.sql-panel textarea:focus {
+  border-color: var(--sql-accent);
+}
+
+.sql-panel textarea.sql-editor {
+  font-family: Consolas, monospace;
+  line-height: 1.8;
+  background: #111827 !important;
+  color: #5eead4 !important;
+}
+
+.sql-examples,
+.sql-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.sql-panel button {
+  padding: 10px 16px;
+  border: 1px solid var(--sql-border);
+  border-radius: 10px;
+  background: var(--sql-bg) !important;
+  color: var(--sql-text) !important;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.sql-panel button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--sql-accent);
+}
+
+.sql-panel button.sql-primary {
+  background: linear-gradient(
+    135deg,
+    #0f766e,
+    #2563eb
+  ) !important;
+
+  color: #ffffff !important;
+  border: none;
+}
+
+.sql-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sql-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sql-table-wrap {
+  overflow: auto;
+  max-height: 420px;
+  border: 1px solid var(--sql-border);
+  border-radius: 10px;
+}
+
+.sql-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sql-panel th {
+  position: sticky;
+  top: 0;
+  background: var(--sql-bg) !important;
+  color: var(--sql-accent) !important;
+}
+
+.sql-panel td {
+  background: var(--sql-inner) !important;
+  color: var(--sql-text) !important;
+}
+
+.sql-panel th,
+.sql-panel td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--sql-border);
+}
+
+.sql-panel select {
+  display: block;
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--sql-bg) !important;
+  color: var(--sql-text) !important;
+  border: 1px solid var(--sql-border);
+  border-radius: 8px;
+}
+
+.sql-panel button.sql-history {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 10px;
+}
+
+.sql-history code {
+  display: block;
+  margin-top: 8px;
+  color: var(--sql-accent) !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sql-error {
+  background: var(--danger-bg, #fee2e2);
+  color: var(--danger-text, #b91c1c);
+  padding: 16px;
+  border-radius: 10px;
+}
+
+@keyframes sql-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .sql-panel {
+    padding: 16px !important;
+  }
+
+  .sql-block {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sql-panel,
+  .sql-panel * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

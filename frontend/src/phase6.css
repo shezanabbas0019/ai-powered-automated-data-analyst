@@ -1,0 +1,142 @@
+
+.phase6-lab {
+  min-width: 0;
+}
+
+.phase6-card {
+  border: 1px solid #314259;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  background: #111e31;
+  min-width: 0;
+}
+
+.phase6-card h3 {
+  margin-top: 0;
+}
+
+.phase6-kpis,
+.phase6-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.phase6-kpis article,
+.phase6-grid article {
+  background: #1b2a40;
+  padding: 15px;
+  border: 1px solid #34445b;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.phase6-kpis small,
+.phase6-kpis strong {
+  display: block;
+}
+
+.phase6-kpis strong {
+  font-size: 23px;
+  margin-top: 7px;
+}
+
+.phase6-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  margin-bottom: 12px;
+  background: #0b1628;
+  color: #f8fafc;
+  border: 1px solid #40516b;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.phase6-card label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  flex-wrap: wrap;
+}
+
+.phase6-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.phase6-options label {
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid #34445b;
+  border-radius: 8px;
+}
+
+.phase6-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.phase6-controls select {
+  padding: 9px;
+  background: #0b1628;
+  color: #fff;
+  border: 1px solid #40516b;
+  border-radius: 8px;
+  max-width: 260px;
+}
+
+.phase6-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: #0b1628;
+  border-radius: 12px;
+  overflow: auto;
+}
+
+.phase6-muted {
+  color: #a8b8ce;
+  font-size: 14px;
+}
+
+.phase6-card button {
+  margin-top: 8px;
+}
+
+.phase6-card .table-wrap {
+  overflow-x: auto;
+}
+
+.phase6-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.phase6-card th,
+.phase6-card td {
+  padding: 9px;
+  text-align: left;
+  border-bottom: 1px solid #34445b;
+}
+
+@media (max-width: 768px) {
+  .phase6-card {
+    padding: 14px;
+  }
+
+  .phase6-kpis,
+  .phase6-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phase6-controls {
+    flex-direction: column;
+  }
+}

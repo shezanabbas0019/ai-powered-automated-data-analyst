@@ -1,0 +1,256 @@
+.dc-panel {
+  --dc-bg: var(--surface, #ffffff);
+  --dc-inner: var(--surface-alt, #f8fafc);
+  --dc-text: var(--text, #0f172a);
+  --dc-muted: var(--muted, #64748b);
+  --dc-border: var(--border, #dbe2ea);
+  --dc-accent: var(--primary, #0f766e);
+
+  background: var(--dc-bg) !important;
+  color: var(--dc-text) !important;
+  padding: 28px !important;
+  border-radius: 20px;
+  scroll-margin-top: 24px;
+  animation: dc-enter 0.4s ease;
+}
+
+.dc-header {
+  margin-bottom: 24px;
+}
+
+.dc-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--dc-accent) !important;
+}
+
+.dc-panel h2,
+.dc-panel h3,
+.dc-panel h4,
+.dc-panel strong,
+.dc-panel label {
+  color: var(--dc-text) !important;
+}
+
+.dc-panel p,
+.dc-panel small {
+  color: var(--dc-muted) !important;
+}
+
+.dc-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dc-block {
+  background: var(--dc-inner) !important;
+  border: 1px solid var(--dc-border);
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.dc-block h3 {
+  margin: 0 0 18px;
+}
+
+.dc-panel label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.dc-panel select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+  background: var(--dc-bg) !important;
+  color: var(--dc-text) !important;
+  outline: none;
+}
+
+.dc-panel select:focus {
+  border-color: var(--dc-accent);
+}
+
+.dc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.dc-actions select {
+  width: auto;
+  max-width: 100%;
+}
+
+.dc-panel button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.dc-panel button.dc-primary {
+  background: linear-gradient(
+    135deg,
+    #0f766e,
+    #2563eb
+  ) !important;
+  color: white !important;
+}
+
+.dc-panel button.dc-export {
+  background: #047857 !important;
+  color: white !important;
+}
+
+.dc-panel button:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.dc-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dc-kpis {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.dc-kpi {
+  background: var(--dc-inner) !important;
+  border: 1px solid var(--dc-border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: transform 0.2s ease;
+}
+
+.dc-kpi:hover {
+  transform: translateY(-4px);
+}
+
+.dc-kpi small {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.dc-kpi strong {
+  font-size: 28px;
+}
+
+.dc-table-wrap {
+  overflow: auto;
+  max-height: 450px;
+}
+
+.dc-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dc-panel th {
+  background: var(--dc-bg) !important;
+  color: var(--dc-accent) !important;
+}
+
+.dc-panel td {
+  background: var(--dc-inner) !important;
+  color: var(--dc-text) !important;
+}
+
+.dc-panel th,
+.dc-panel td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--dc-border);
+}
+
+.dc-schema-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.dc-schema-card {
+  padding: 16px;
+  background: var(--dc-bg) !important;
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+}
+
+.dc-tag {
+  display: inline-block;
+  background: var(--dc-inner) !important;
+  color: var(--dc-text) !important;
+  border: 1px solid var(--dc-border);
+  padding: 6px 10px;
+  margin: 4px;
+  border-radius: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dc-chart {
+  width: 100%;
+  height: 340px;
+}
+
+.dc-insight {
+  padding: 16px;
+  margin-top: 10px;
+  background: var(--dc-bg) !important;
+  color: var(--dc-text) !important;
+  border: 1px solid var(--dc-border);
+  border-left: 4px solid var(--dc-accent);
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.dc-error {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--danger-bg, #fee2e2);
+  color: var(--danger-text, #b91c1c);
+}
+
+@keyframes dc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .dc-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-panel {
+    padding: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-panel,
+  .dc-panel * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
