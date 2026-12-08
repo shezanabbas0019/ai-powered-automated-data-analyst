@@ -1394,6 +1394,10 @@ Do not invent values, trends, or causal claims.
             if exc.response is not None
             else str(exc)
         )
+        print(
+            f"GEMINI SUMMARY ERROR {status}: {error_body}",
+            flush=True
+        )
 
         logger.error(
             "Gemini executive summary HTTP error %s: %s",
