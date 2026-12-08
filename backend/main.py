@@ -1132,29 +1132,49 @@ If the question requires a calculation that is
 not supplied, say so instead of guessing.
 """
 
-    try:
-        response = requests.post(
-            GEMINI_URL,
-            headers={
-                "Content-Type": "application/json",
-                "x-goog-api-key": GEMINI_API_KEY
-            },
-            json={
-                "contents": [
-                    {
-                        "parts": [
-                            {"text": prompt}
-                        ]
-                    }
-                ],
-                "generationConfig": {
-                    "temperature": 0
-                }
-            },
-            timeout=180
-        )
 
-        response.raise_for_status()
+    try:
+        response = None
+
+        for attempt in range(3):
+            response = requests.post(
+                GEMINI_URL,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": GEMINI_API_KEY
+                },
+                json={
+                    "contents": [
+                        {
+                            "parts": [
+                                {"text": prompt}
+                            ]
+                        }
+                    ],
+                    "generationConfig": {
+                        "temperature": 0
+                    }
+                },
+                timeout=180
+            )
+
+            if response.status_code in (429, 500, 502, 503, 504):
+                if attempt < 2:
+                    delay = 2 * (attempt + 1)
+
+                    logger.warning(
+                        "Gemini temporarily unavailable. "
+                        "Retrying attempt %s in %s seconds.",
+                        attempt + 2,
+                        delay
+                    )
+
+                    time.sleep(delay)
+                    continue
+
+            response.raise_for_status()
+            break
+
         data = response.json()
 
         summary = (
