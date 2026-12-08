@@ -117,7 +117,7 @@ def make_sql_router(load_dataset, get_large_dataset=None):
         df, metadata = load_dataset(dataset_id)
         return df.copy(), metadata
 
-    def ask_ollama(prompt):
+    def ask_gemini(prompt):
 
         if not GEMINI_API_KEY:
             raise HTTPException(
@@ -156,10 +156,31 @@ def make_sql_router(load_dataset, get_large_dataset=None):
                 ["content"]["parts"][0]["text"].strip()
             )
 
-        except requests.RequestException:
+        except requests.HTTPError as exc:
+            status = (
+                exc.response.status_code
+                if exc.response is not None
+                else "unknown"
+            )
+            error_body = (
+                exc.response.text[:2000]
+                if exc.response is not None
+                else str(exc)
+            )
+
+            print(f"Gemini SQL API error {status}: {error_body}")
+
             raise HTTPException(
                 503,
-                "Gemini API is unavailable. Check your API key and configuration."
+                "Gemini SQL service request failed. Check backend logs."
+            )
+
+        except requests.RequestException as exc:
+            print(f"Gemini SQL connection error: {exc}")
+
+            raise HTTPException(
+                503,
+                "Gemini SQL service is unavailable."
             )
 
         except (KeyError, IndexError, TypeError):
@@ -167,7 +188,6 @@ def make_sql_router(load_dataset, get_large_dataset=None):
                 502,
                 "Gemini returned an unexpected response."
             )
-
 
     def execute_query(df, sql, parquet_path=None):
 
@@ -182,7 +202,7 @@ def make_sql_router(load_dataset, get_large_dataset=None):
                 "memory_limit": "512MB",
                 "threads": "2"
             }
-        )
+        ) 
 
         try:
             # Large dataset: query Parquet directly
@@ -224,11 +244,15 @@ def make_sql_router(load_dataset, get_large_dataset=None):
                 "truncated": truncated
             }
 
+        except HTTPException:
+            raise
+
         except Exception as exc:
             raise HTTPException(
                 400,
                 f"Query execution failed: {exc}"
             )
+        
 
         finally:
             connection.close()
@@ -373,7 +397,7 @@ User question:
 {request.question}
 """
 
-        sql = ask_ollama(prompt)
+        sql = ask_gemini(prompt)
 
         sql = re.sub(
             r"^```(?:sql)?\s*",
@@ -420,7 +444,7 @@ User question:
 
         sql = validate_sql(request.sql)
 
-        explanation = ask_ollama(
+        explanation = ask_gemini(
             f"""
 Explain this DuckDB SQL query in simple English.
 
