@@ -20,3 +20,4 @@ pyarrow
 psutil
 aiofiles
 fastexcel
+slowapi
