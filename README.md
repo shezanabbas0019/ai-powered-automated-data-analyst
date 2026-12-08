@@ -141,3 +141,14 @@ Authentication and role-based access
 Automated tests and deployment pipeline
 License
 No license has been specified yet. Add a LICENSE file if you plan to publish or distribute the project.
+
+## 📸 Project Screenshots
+
+### 1. Analytics Dashboard
+![Analytics Dashboard](screenshots/dashboard.png)
+
+### 2. Data Cleaning and EDA
+![Data Cleaning](screenshots/data-cleaning.png)
+
+### 3. AI Insights and Prediction
+![AI Insights](screenshots/ai-insights.png)
