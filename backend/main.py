@@ -87,7 +87,7 @@ MAX_XLSX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024  # 100 MB
 DATABASE_PATH = BASE_DIR / "analyst.db"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/"
     f"models/{GEMINI_MODEL}:generateContent"

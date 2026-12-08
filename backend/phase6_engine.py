@@ -28,7 +28,7 @@ from polars_engine import profile_large_dataset
 # ==========================================
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/"
