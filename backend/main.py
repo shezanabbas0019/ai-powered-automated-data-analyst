@@ -1,3 +1,4 @@
+import os
 import logging
 logging.basicConfig(
     filename="performance.log",
@@ -84,8 +85,12 @@ MAX_XLSX_UNCOMPRESSED_SIZE = 100 * 1024 * 1024  # 100 MB
 # Must match the existing SQLite database.
 DATABASE_PATH = BASE_DIR / "analyst.db"
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-OLLAMA_MODEL = "llama3.2"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/"
+    f"models/{GEMINI_MODEL}:generateContent"
+)
 
 
 # =====================================
@@ -1128,28 +1133,51 @@ not supplied, say so instead of guessing.
 
     try:
         response = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": OLLAMA_MODEL,
-                "prompt": prompt,
-                "stream": False
+            GEMINI_URL,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": GEMINI_API_KEY
             },
-            timeout=120
+            json={
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt}
+                        ]
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": 0
+                }
+            },
+            timeout=180
         )
+
         response.raise_for_status()
+        data = response.json()
+
+        summary = (
+            data["candidates"][0]
+            ["content"]["parts"][0]["text"].strip()
+        )
 
         return {
-            "answer": response.json().get(
-                "response", "No response generated"
-            )
+            "summary": summary,
+            "model": GEMINI_MODEL
         }
 
     except requests.RequestException:
-        logger.exception("Ollama AI service unavailable")
+        logger.exception("Gemini executive summary unavailable")
         raise HTTPException(
             status_code=503,
-            detail="AI service is currently unavailable. Please try again later."
-    )
+            detail="AI summary service is currently unavailable. Please try again later."
+        )
+
+    except (KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini returned an unexpected response."
+        )
 
 
 # =====================================
@@ -1295,29 +1323,53 @@ Do not invent values, trends, or causal claims.
 
     try:
         response = requests.post(
-            OLLAMA_URL,
+            GEMINI_URL,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": GEMINI_API_KEY
+            },
             json={
-                "model": OLLAMA_MODEL,
-                "prompt": prompt,
-                "stream": False
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt}
+                        ]
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": 0
+                }
             },
             timeout=180
         )
+
         response.raise_for_status()
+        data = response.json()
+
+        summary = (
+            data["candidates"][0]
+            ["content"]["parts"][0]["text"].strip()
+        )
 
         return {
-            "summary": response.json().get(
-                "response", ""
-            ),
-            "model": OLLAMA_MODEL
+            "summary": summary,
+            "model": GEMINI_MODEL
         }
-
     except requests.RequestException:
-        logger.exception("AI executive summary service unavailable")
+        logger.exception("Gemini executive summary unavailable")
         raise HTTPException(
             status_code=503,
             detail="AI summary service is currently unavailable. Please try again later."
-    )
+        )
+
+    except (KeyError, IndexError, TypeError):
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini returned an unexpected response."
+        )
+
+    
+    
 @app.get("/system/metrics")
 def system_metrics():
     return {

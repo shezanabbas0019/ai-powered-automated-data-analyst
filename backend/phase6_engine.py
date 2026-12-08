@@ -23,6 +23,17 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 from polars_engine import profile_large_dataset
+# ==========================================
+# GEMINI AI CONFIGURATION
+# ==========================================
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = "gemini-3.8-flash"
+
+GEMINI_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/"
+    f"models/{GEMINI_MODEL}:generateContent"
+)
 
 
 # ==========================================
@@ -425,8 +436,9 @@ def make_phase6_router(
 
         source = "computed"
 
-        # Optional local Ollama explanation.
-        if payload.use_ollama:
+
+        # Optional Gemini AI explanation.
+        if payload.use_ollama and GEMINI_API_KEY:
             prompt = (
                 "You are a data analyst. "
                 "Answer ONLY from the computed "
@@ -446,36 +458,59 @@ def make_phase6_router(
 
             try:
                 response = requests.post(
-                    os.getenv(
-                        "OLLAMA_URL",
-                        "http://127.0.0.1:11434/api/generate",
-                    ),
-                    json={
-                        "model": os.getenv(
-                            "OLLAMA_MODEL",
-                            "llama3.2",
-                        ),
-                        "prompt": prompt,
-                        "stream": False,
+                    GEMINI_URL,
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": GEMINI_API_KEY,
                     },
-                    timeout=35,
+                    json={
+                        "contents": [
+                            {
+                                "parts": [
+                                    {"text": prompt}
+                                ]
+                            }
+                        ],
+                        "generationConfig": {
+                            "temperature": 0
+                        },
+                    },
+                    timeout=60,
                 )
 
                 response.raise_for_status()
 
-                answer = (
-                    response.json()
-                    .get("response", "")
-                    .strip()
-                    or answer
-                )
+                data = response.json()
+                candidates = data.get("candidates", [])
 
-                source = "ollama_summary"
+                if candidates:
+                    parts = (
+                        candidates[0]
+                        .get("content", {})
+                        .get("parts", [])
+                    )
 
-            except requests.RequestException:
-                # Use computed answer if Ollama
-                # is unavailable.
+                    gemini_answer = "\n".join(
+                        part.get("text", "")
+                        for part in parts
+                        if part.get("text")
+                    ).strip()
+
+                    if gemini_answer:
+                        answer = gemini_answer
+                        source = "gemini_summary"
+
+            except (
+                requests.RequestException,
+                ValueError,
+                KeyError,
+                IndexError,
+                TypeError,
+            ):
+                # Keep the computed answer if Gemini
+                # is unavailable or returns an invalid response.
                 pass
+
 
         return {
             "answer": answer,

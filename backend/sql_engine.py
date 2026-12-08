@@ -10,8 +10,14 @@ from fastapi.security import HTTPBearer
 from pydantic import BaseModel, Field
 
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-OLLAMA_MODEL = "llama3.2"
+import os
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_URL = (
+    f"https://generativelanguage.googleapis.com/v1beta/"
+    f"models/{GEMINI_MODEL}:generateContent"
+)
 
 
 class QuestionRequest(BaseModel):
@@ -113,14 +119,28 @@ def make_sql_router(load_dataset, get_large_dataset=None):
 
     def ask_ollama(prompt):
 
+        if not GEMINI_API_KEY:
+            raise HTTPException(
+                503,
+                "Gemini API key is not configured."
+            )
+
         try:
             response = requests.post(
-                OLLAMA_URL,
+                GEMINI_URL,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": GEMINI_API_KEY
+                },
                 json={
-                    "model": OLLAMA_MODEL,
-                    "prompt": prompt,
-                    "stream": False,
-                    "options": {
+                    "contents": [
+                        {
+                            "parts": [
+                                {"text": prompt}
+                            ]
+                        }
+                    ],
+                    "generationConfig": {
                         "temperature": 0
                     }
                 },
@@ -129,12 +149,23 @@ def make_sql_router(load_dataset, get_large_dataset=None):
 
             response.raise_for_status()
 
-            return response.json()["response"].strip()
+            data = response.json()
+
+            return (
+                data["candidates"][0]
+                ["content"]["parts"][0]["text"].strip()
+            )
 
         except requests.RequestException:
             raise HTTPException(
                 503,
-                "Ollama is unavailable. Start Ollama and check the model."
+                "Gemini API is unavailable. Check your API key and configuration."
+            )
+
+        except (KeyError, IndexError, TypeError):
+            raise HTTPException(
+                502,
+                "Gemini returned an unexpected response."
             )
 
 
