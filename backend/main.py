@@ -1,10 +1,11 @@
 import os
 import logging
 logging.basicConfig(
-    filename="performance.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
+    force=True
 )
+
 logger = logging.getLogger("analyst.performance")
 
 from slowapi import Limiter, _rate_limit_exceeded_handler
