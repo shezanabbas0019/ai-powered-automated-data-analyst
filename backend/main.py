@@ -1162,23 +1162,47 @@ not supplied, say so instead of guessing.
         )
 
         return {
+            "answer": summary,
             "summary": summary,
             "model": GEMINI_MODEL
         }
 
-    except requests.RequestException:
-        logger.exception("Gemini executive summary unavailable")
+    except requests.HTTPError as exc:
+        status = (
+            exc.response.status_code
+            if exc.response is not None
+            else "unknown"
+        )
+        error_body = (
+            exc.response.text[:2000]
+            if exc.response is not None
+            else str(exc)
+        )
+
+        logger.error(
+            "Gemini Ask AI HTTP error %s: %s",
+            status,
+            error_body
+        )
+
         raise HTTPException(
             status_code=503,
-            detail="AI summary service is currently unavailable. Please try again later."
+            detail="Gemini service request failed. Check backend logs."
+        )
+
+    except requests.RequestException:
+        logger.exception("Gemini Ask AI connection failed")
+        raise HTTPException(
+            status_code=503,
+            detail="Gemini service is currently unavailable."
         )
 
     except (KeyError, IndexError, TypeError):
+        logger.exception("Gemini Ask AI returned an unexpected response")
         raise HTTPException(
             status_code=502,
             detail="Gemini returned an unexpected response."
         )
-
 
 # =====================================
 # BASIC PDF REPORT
