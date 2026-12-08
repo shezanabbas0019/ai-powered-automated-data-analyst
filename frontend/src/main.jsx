@@ -9,7 +9,7 @@ import {
   useAuth
 } from "./AuthContext";
 import DatasetComparison from "./DatasetComparison";
-import SQLAnalyst from "./SQLAnalyst";
+import SQLAnalyst from "./sqlAnalyst";
 import MultiColumnCharts from "./MultiColumnCharts";
 import BusinessReports from "./BusinessReports";
 import Phase6Lab from "./Phase6Lab";
