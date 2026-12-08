@@ -992,7 +992,7 @@ const isLargeFile = file
       AI Analytics Workspace
     </div>
 
-    <p>Data Analyst AI · Phase 1–7</p>
+    <p>Data Analyst AI ·</p>
   </div>
 
 </aside>
