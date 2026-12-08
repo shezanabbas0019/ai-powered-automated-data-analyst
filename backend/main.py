@@ -1379,14 +1379,38 @@ Do not invent values, trends, or causal claims.
             "summary": summary,
             "model": GEMINI_MODEL
         }
+    except requests.HTTPError as exc:
+        status = (
+            exc.response.status_code
+            if exc.response is not None
+            else "unknown"
+        )
+        error_body = (
+            exc.response.text[:2000]
+            if exc.response is not None
+            else str(exc)
+        )
+
+        logger.error(
+            "Gemini executive summary HTTP error %s: %s",
+            status,
+            error_body
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Gemini executive summary request failed. Check backend logs."
+        )
+
     except requests.RequestException:
-        logger.exception("Gemini executive summary unavailable")
+        logger.exception("Gemini executive summary connection failed")
         raise HTTPException(
             status_code=503,
             detail="AI summary service is currently unavailable. Please try again later."
         )
 
     except (KeyError, IndexError, TypeError):
+        logger.exception("Gemini returned an unexpected executive summary response")
         raise HTTPException(
             status_code=502,
             detail="Gemini returned an unexpected response."
