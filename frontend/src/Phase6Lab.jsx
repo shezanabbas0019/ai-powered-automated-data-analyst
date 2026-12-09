@@ -62,7 +62,7 @@ export default function Phase6Lab({ datasetId }) {
   );
 
   const [answer, setAnswer] = useState(null);
-  const [useOllama, setUseOllama] = useState(true);
+  
 
   const [anomalyColumns, setAnomalyColumns] =
     useState([]);
@@ -216,7 +216,7 @@ export default function Phase6Lab({ datasetId }) {
                   () =>
                     post(base + "/ask", {
                       question,
-                      use_ollama: useOllama
+                      
                     }),
                   setAnswer
                 );
@@ -231,17 +231,7 @@ export default function Phase6Lab({ datasetId }) {
                 placeholder="Ask about your dataset"
               />
 
-              <label>
-                <input
-                  type="checkbox"
-                  checked={useOllama}
-                  onChange={(event) =>
-                    setUseOllama(event.target.checked)
-                  }
-                />
-
-                Use local Ollama when available
-              </label>
+              
 
               <button
                 className="primary-btn"

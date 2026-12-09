@@ -42,7 +42,7 @@ GEMINI_URL = (
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
-    use_ollama: bool = True
+    
 
 
 class AnomalyOptions(BaseModel):
@@ -438,7 +438,7 @@ def make_phase6_router(
 
 
         # Optional Gemini AI explanation.
-        if payload.use_ollama and GEMINI_API_KEY:
+        if GEMINI_API_KEY:
             prompt = (
                 "You are a data analyst. "
                 "Answer ONLY from the computed "
